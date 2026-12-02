@@ -1,0 +1,22 @@
+{
+  "name": "butterfly-dream-threejs-v3",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "description": "《蝶梦 · 四境》世界级中华传统美学 Three.js 飞行探索与《庄周梦蝶》交互艺术作品",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "postprocessing": "^6.36.7",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

@@ -1,0 +1,2893 @@
+@font-face {
+  font-family: 'MaShanZheng';
+  src: url('/assets/fonts/MaShanZheng-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZCOOLXiaoWei';
+  src: url('/assets/fonts/ZCOOLXiaoWei-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZhiMangXing';
+  src: url('/assets/fonts/ZhiMangXing-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  /* Five Shades of Sumi Ink (墨分五色: 焦·浓·重·淡·清) */
+  --ink-jiao: #11161c;
+  --ink-nong: #242b33;
+  --ink-zhong: #444d56;
+  --ink-dan: #6f777f;
+  --ink-qing: #9ba1a6;
+  --ink-void: #070b11;
+
+  /* Aged Song Xuan Rice Paper (生宣 / 熟宣) */
+  --xuan-bright: #f6f0e4;
+  --xuan-paper: #efe6d5;
+  --xuan-aged: #e2d4bc;
+  --xuan-silk-edge: #ccb997;
+
+  /* Mineral Pigments & Cinnabar Seal (国画矿物色与朱砂印泥) */
+  --gold-antique: #c8943c;
+  --gold-luminous: #fae0a0;
+  --jade-celadon: #3f8a7d;
+  --jade-glow: #6cd0c0;
+  --cinnabar: #b53425;
+  --cinnabar-deep: #852015;
+  --cinnabar-bright: #d44736;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink-void);
+  color: var(--xuan-bright);
+  font-family: 'ZCOOLXiaoWei', 'Noto Serif SC', serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#dream-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  cursor: grab;
+}
+
+#dream-canvas:active {
+  cursor: grabbing;
+}
+
+#ui-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Hidden SVG Ink-Bleed & Xuan-Paper Filter Bank */
+.svg-ink-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Real-Time Canvas2D Capillary Ink-Wash Diffusion Layer */
+.ink-wash-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 72;
+  filter: url(#ink-transition-bloom);
+}
+
+/* Pure Photo Mode, Title Mode & Meditation Cinema Mode hide in-flight HUD cleanly */
+#ui-root.photo-mode .realm-crest,
+#ui-root.photo-mode .quest-ribbon,
+#ui-root.photo-mode .lotus-tracker,
+#ui-root.photo-mode .guqin-resonance-bar,
+#ui-root.photo-mode .corner-tokens,
+#ui-root.photo-mode .gate-prompt,
+#ui-root.photo-mode .flight-whisper,
+#ui-root.title-active .realm-crest,
+#ui-root.title-active .quest-ribbon,
+#ui-root.title-active .lotus-tracker,
+#ui-root.title-active .guqin-resonance-bar,
+#ui-root.title-active .corner-tokens,
+#ui-root.title-active .gate-prompt,
+#ui-root.title-active .flight-whisper,
+#ui-root.cinema-mode .realm-crest,
+#ui-root.cinema-mode .quest-ribbon,
+#ui-root.cinema-mode .lotus-tracker,
+#ui-root.cinema-mode .guqin-resonance-bar,
+#ui-root.cinema-mode .corner-tokens,
+#ui-root.cinema-mode .gate-prompt,
+#ui-root.cinema-mode .flight-whisper,
+#ui-root.cinema-mode .poetry-stage {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ==================== HAND-CARVED STONE CINNABAR SEAL (朱砂篆印) ==================== */
+.carved-seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'ZhiMangXing', 'MaShanZheng', serif;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 226, 200, 0.2), transparent 58%),
+    linear-gradient(155deg, #c63b2a 0%, #9b2418 68%, #7b190f 100%);
+  color: #faf0de;
+  border: 1.5px solid rgba(226, 98, 78, 0.85);
+  box-shadow:
+    inset 0 0 0 1px rgba(96, 18, 12, 0.65),
+    0 3px 12px rgba(145, 34, 22, 0.42);
+  text-align: center;
+  filter: url(#seal-carve-filter);
+}
+
+.carved-seal.ghost-seal {
+  background: rgba(20, 26, 32, 0.28);
+  color: rgba(235, 224, 204, 0.36);
+  border: 1px dashed rgba(217, 167, 74, 0.35);
+  box-shadow: none;
+  filter: none;
+}
+
+/* Ghost seals rendered on light Xuan Rice Paper */
+.xuan-scroll-frame .carved-seal.ghost-seal {
+  background: rgba(18, 22, 28, 0.05);
+  color: rgba(68, 77, 86, 0.42);
+  border: 1px dashed rgba(68, 77, 86, 0.32);
+}
+
+/* ==================== MUSEUM SUMI-INK LOADING VEIL ==================== */
+.loading-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(28, 36, 44, 0.92) 0%, #0a0f15 68%, #040609 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  pointer-events: auto;
+  transition: opacity 0.95s ease, visibility 0.95s ease;
+}
+
+.loading-veil.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: clamp(52px, 6.8vw, 86px);
+  letter-spacing: 0.38em;
+  text-indent: 0.38em;
+  color: var(--xuan-bright);
+  text-shadow: 0 0 32px rgba(250, 224, 160, 0.3), 0 6px 24px rgba(0, 0, 0, 0.9);
+}
+
+.loading-sub {
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  color: rgba(243, 234, 216, 0.68);
+}
+
+.loading-brush-bar {
+  width: min(360px, 68vw);
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(243, 234, 216, 0.16), transparent);
+  position: relative;
+}
+
+.loading-brush-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, transparent, var(--cinnabar-bright), var(--gold-luminous));
+  box-shadow: 0 0 14px rgba(250, 224, 160, 0.72);
+  transition: width 0.25s ease;
+}
+
+/* ==================== LIVE-3D INK-WASH TITLE & PROLOGUE (ZERO OPAQUE BOX!) ==================== */
+.prologue-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: auto;
+  /* Serene feathered ink vignette leaving center 3D Celestial Palace & luminous Butterfly unobstructed */
+  background:
+    radial-gradient(ellipse 64% 62% at 52% 48%, rgba(6, 10, 16, 0.04) 0%, rgba(7, 11, 18, 0.36) 64%, rgba(5, 8, 14, 0.82) 100%),
+    linear-gradient(90deg, rgba(6, 10, 16, 0.76) 0%, rgba(6, 10, 16, 0.14) 40%, rgba(6, 10, 16, 0.12) 72%, rgba(6, 10, 16, 0.68) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(38px, 6vw, 88px);
+  opacity: 1;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
+}
+
+.prologue-stage.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.title-left-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 440px;
+}
+
+.title-emblem-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.title-grand-calligraphy {
+  writing-mode: vertical-rl;
+  font-family: 'MaShanZheng', serif;
+  font-size: clamp(72px, 8.6vw, 118px);
+  line-height: 0.94;
+  letter-spacing: 0.18em;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5e6c4 52%, #cfa050 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(245, 211, 136, 0.28));
+}
+
+.title-side-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 10px;
+}
+
+.title-seal-lg {
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+}
+
+.title-vertical-sub {
+  writing-mode: vertical-rl;
+  font-size: 15px;
+  letter-spacing: 0.38em;
+  color: rgba(246, 240, 228, 0.88);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
+}
+
+.title-ink-rule {
+  width: 248px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cinnabar-bright) 0%, var(--gold-antique) 42%, transparent 100%);
+}
+
+.title-desc {
+  font-size: 14.5px;
+  line-height: 1.95;
+  letter-spacing: 0.16em;
+  color: rgba(246, 240, 228, 0.84);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+
+/* Hand-Brushed Wet-Ink CTA Button with Capillary Ink Edge & Cinnabar Glow */
+.ink-enter-btn {
+  position: relative;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 16px 52px;
+  background: none;
+  border: none;
+  color: var(--xuan-bright);
+  font-family: 'MaShanZheng', serif;
+  font-size: 27px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 18px rgba(250, 224, 160, 0.35);
+  transition: transform 0.3s ease, color 0.3s ease;
+  isolation: isolate;
+}
+
+.ink-enter-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px -10px;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 88% 72% at 50% 50%, rgba(16, 22, 29, 0.9) 0%, rgba(28, 38, 46, 0.72) 55%, rgba(14, 20, 26, 0) 98%);
+  border-top: 1.5px solid rgba(246, 240, 228, 0.42);
+  border-bottom: 1.5px solid rgba(181, 52, 37, 0.75);
+  filter: url(#ink-edge-filter);
+  transition: all 0.35s ease;
+}
+
+.ink-enter-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  color: var(--gold-luminous);
+}
+
+.ink-enter-btn:hover::before {
+  background:
+    radial-gradient(ellipse 92% 80% at 50% 50%, rgba(128, 32, 22, 0.78) 0%, rgba(20, 28, 36, 0.88) 65%, rgba(14, 20, 26, 0) 100%);
+  border-top-color: rgba(250, 224, 160, 0.82);
+  border-bottom-color: var(--cinnabar-bright);
+}
+
+.title-right-poem {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 26px;
+  align-items: flex-start;
+  padding-right: 12px;
+}
+
+.title-poem-col {
+  writing-mode: vertical-rl;
+  font-family: 'MaShanZheng', serif;
+  font-size: clamp(23px, 2.35vw, 31px);
+  letter-spacing: 0.28em;
+  color: rgba(248, 242, 230, 0.94);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.94);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: poemFloatIn 1.3s ease forwards;
+}
+
+.title-poem-col.soft {
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 16px;
+  letter-spacing: 0.34em;
+  color: rgba(245, 211, 136, 0.86);
+}
+
+@keyframes poemFloatIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== CINEMATIC INK-WASH CHAPTER REVEAL BANNER ==================== */
+.chapter-banner {
+  position: fixed;
+  top: 26%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 64px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.95s ease, transform 0.95s ease;
+  isolation: isolate;
+}
+
+.chapter-banner::before {
+  content: '';
+  position: absolute;
+  inset: -8px -28px;
+  z-index: -1;
+  background: radial-gradient(ellipse 68% 60% at 50% 50%, rgba(8, 12, 18, 0.68) 0%, rgba(8, 12, 18, 0.24) 55%, transparent 90%);
+  filter: url(#ink-edge-filter);
+}
+
+.chapter-banner.visible {
+  opacity: 1;
+  transform: translate(-50%, -56%);
+}
+
+.chapter-banner-kicker {
+  font-size: 14px;
+  letter-spacing: 0.54em;
+  text-indent: 0.54em;
+  color: var(--gold-luminous);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+
+.chapter-banner-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: clamp(48px, 5.6vw, 74px);
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: var(--xuan-bright);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.94), 0 0 28px rgba(250, 224, 160, 0.26);
+}
+
+.chapter-banner-rule {
+  width: 280px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--cinnabar-bright) 28%, var(--gold-luminous) 50%, var(--cinnabar-bright) 72%, transparent);
+}
+
+.chapter-banner-poem {
+  font-size: 15.5px;
+  letter-spacing: 0.34em;
+  color: rgba(246, 240, 228, 0.9);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96);
+}
+
+/* ==================== TOP-LEFT FEATHERED INK-BRUSH REALM CREST ==================== */
+.realm-crest {
+  position: fixed;
+  top: 24px;
+  left: 30px;
+  padding: 10px 26px 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 0.5s ease;
+  isolation: isolate;
+}
+
+.realm-crest::before {
+  content: '';
+  position: absolute;
+  inset: -4px -12px -4px -10px;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 15, 22, 0.72) 0%,
+    rgba(14, 21, 29, 0.48) 64%,
+    rgba(14, 21, 29, 0) 100%
+  );
+  filter: url(#ink-edge-filter);
+}
+
+.realm-crest-numeral {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'MaShanZheng', serif;
+  font-size: 21px;
+  color: var(--xuan-bright);
+  border: 1.5px solid rgba(181, 52, 37, 0.85);
+  background: radial-gradient(circle, rgba(181, 52, 37, 0.36), rgba(14, 20, 28, 0.55));
+  box-shadow: 0 0 12px rgba(181, 52, 37, 0.3);
+}
+
+.realm-crest-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.realm-crest-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 26px;
+  letter-spacing: 0.18em;
+  color: var(--xuan-bright);
+  line-height: 1.05;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.realm-crest-divider {
+  width: 156px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(217, 167, 74, 0.78), rgba(181, 52, 37, 0.35), transparent);
+}
+
+.realm-crest-sub {
+  font-size: 11.5px;
+  letter-spacing: 0.26em;
+  color: rgba(246, 240, 228, 0.78);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
+}
+
+/* ==================== TOP-RIGHT INK-MIST BLOOMING LOTUS & SEALS ==================== */
+.lotus-tracker {
+  position: fixed;
+  top: 24px;
+  right: 30px;
+  padding: 8px 14px 10px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  transition: opacity 0.5s ease;
+  isolation: isolate;
+}
+
+.lotus-tracker::before {
+  content: '';
+  position: absolute;
+  inset: -4px -8px -4px -12px;
+  z-index: -1;
+  background: linear-gradient(
+    270deg,
+    rgba(10, 15, 22, 0.68) 0%,
+    rgba(14, 21, 29, 0.42) 66%,
+    rgba(14, 21, 29, 0) 100%
+  );
+  filter: url(#ink-edge-filter);
+}
+
+.lotus-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.lotus-label {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: rgba(246, 240, 228, 0.84);
+}
+
+.lotus-pips {
+  display: flex;
+  gap: 7px;
+}
+
+.lotus-svg {
+  width: 22px;
+  height: 18px;
+  fill: none;
+  stroke: rgba(246, 240, 228, 0.42);
+  stroke-width: 1.25;
+  transition: all 0.45s ease;
+}
+
+.lotus-svg.lit {
+  fill: rgba(250, 224, 160, 0.9);
+  stroke: #fff6dc;
+  filter: drop-shadow(0 0 8px rgba(250, 224, 160, 0.92));
+  transform: scale(1.14);
+}
+
+.dew-counter {
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  color: rgba(132, 224, 212, 0.92);
+  padding-left: 9px;
+  border-left: 1px solid rgba(246, 240, 228, 0.26);
+}
+
+.seals-mini-row {
+  display: flex;
+  gap: 7px;
+}
+
+.seal-mini {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+  transition: all 0.45s ease;
+}
+
+/* ==================== INK-BLEED VERTICAL CALLIGRAPHY POETRY STAGE ==================== */
+.poetry-stage {
+  position: fixed;
+  top: 126px;
+  right: 34px;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.poetry-ink-ribbon {
+  position: relative;
+  padding: 26px 26px 34px 24px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 15px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  isolation: isolate;
+}
+
+/* Organic wet-ink rice-paper smear behind vertical poetry — ZERO rigid box! */
+.poetry-ink-ribbon::before {
+  content: '';
+  position: absolute;
+  inset: -6px -10px -8px -12px;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 74% at 54% 48%, rgba(11, 16, 23, 0.72) 0%, rgba(16, 23, 31, 0.56) 54%, rgba(11, 16, 23, 0) 96%);
+  filter: url(#ink-edge-filter);
+}
+
+.poetry-ink-ribbon::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 24px;
+  right: 9px;
+  width: 1.5px;
+  background: linear-gradient(180deg, transparent, rgba(212, 71, 54, 0.62) 25%, rgba(217, 167, 74, 0.68) 75%, transparent);
+}
+
+.poetry-ink-ribbon.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.poetry-main {
+  writing-mode: vertical-rl;
+  font-family: 'MaShanZheng', serif;
+  font-size: 27px;
+  line-height: 1.6;
+  letter-spacing: 0.22em;
+  color: #fbf5e9;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  max-height: 400px;
+}
+
+.poetry-meta {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: rgba(248, 220, 156, 0.88);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.94);
+}
+
+.poetry-seal {
+  writing-mode: horizontal-tb;
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.poetry-ink-ribbon.fx-ink_write .poetry-main {
+  animation: inkStrokeReveal 1.65s steps(22, end) forwards;
+}
+.poetry-ink-ribbon.fx-ink_dissolve {
+  animation: inkBloomIn 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.poetry-ink-ribbon.fx-starlight_coalesce .poetry-main {
+  text-shadow: 0 0 18px rgba(130, 176, 255, 0.88), 0 0 36px rgba(217, 167, 74, 0.45);
+  animation: starGatherIn 1.2s ease-out forwards;
+}
+.poetry-ink-ribbon.fx-crystal_refract .poetry-main {
+  text-shadow: -1.5px 0 8px rgba(102, 232, 232, 0.72), 1.5px 0 8px rgba(208, 128, 255, 0.72);
+}
+.poetry-ink-ribbon.fx-petal_gather {
+  animation: inkBloomIn 1.2s ease-out forwards;
+}
+.poetry-ink-ribbon.fx-golden_seal .poetry-seal {
+  animation: sealStamp 0.58s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+}
+.poetry-ink-ribbon.fx-chaos_emerge .poetry-main {
+  text-shadow: 0 0 22px rgba(250, 224, 160, 0.88), 0 0 42px rgba(98, 142, 255, 0.6);
+}
+.poetry-ink-ribbon.fx-fade_shimmer {
+  animation: inkBloomIn 1.05s ease-out forwards;
+}
+
+@keyframes inkStrokeReveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes inkBloomIn {
+  from {
+    filter: blur(11px);
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes starGatherIn {
+  from {
+    letter-spacing: 0.48em;
+    filter: blur(4px);
+    opacity: 0;
+  }
+  to {
+    letter-spacing: 0.22em;
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@keyframes sealStamp {
+  0% {
+    transform: scale(2.5) rotate(-14deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.92) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* ==================== BORDERLESS GATE RESONANCE PROMPT ==================== */
+.gate-prompt {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 40px;
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  color: var(--gold-luminous);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 16px rgba(250, 224, 160, 0.5);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+.gate-prompt::before {
+  content: '';
+  position: absolute;
+  inset: -3px -12px;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 0%, rgba(10, 15, 22, 0.78) 20%, rgba(10, 15, 22, 0.78) 80%, transparent 100%);
+  filter: url(#ink-edge-filter);
+}
+
+.gate-prompt::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 167, 74, 0.7), transparent);
+}
+
+.gate-prompt.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* ==================== PURE BORDERLESS BOTTOM GUQIN 7-STRING FILIGREE ==================== */
+.guqin-resonance-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: opacity 0.45s ease;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+}
+
+.guqin-butterfly-ornament {
+  width: 28px;
+  height: 22px;
+  fill: none;
+  stroke: rgba(246, 240, 228, 0.76);
+  stroke-width: 1.25;
+}
+
+.guqin-strings {
+  width: min(268px, 38vw);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.guqin-string-track {
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(246, 240, 228, 0.22) 15%, rgba(246, 240, 228, 0.22) 85%, transparent);
+  position: relative;
+}
+
+.guqin-string-fill {
+  height: 100%;
+  width: 0%;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--jade-glow) 20%, var(--gold-luminous) 50%, var(--jade-glow) 80%, transparent);
+  box-shadow: 0 0 10px rgba(250, 224, 160, 0.85);
+  transition: width 0.08s linear;
+}
+
+/* ==================== BOTTOM-LEFT ULTRA-QUIET FLIGHT STEERING WHISPER ==================== */
+.flight-whisper {
+  position: fixed;
+  bottom: 24px;
+  left: 28px;
+  padding: 6px 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: rgba(246, 240, 228, 0.68);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  transition: opacity 0.45s ease, color 0.35s ease;
+  isolation: isolate;
+}
+
+.flight-whisper::before {
+  content: '';
+  position: absolute;
+  inset: -2px -6px;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 15, 22, 0.62) 0%, rgba(10, 15, 22, 0.28) 76%, transparent 100%);
+  filter: url(#ink-edge-filter);
+}
+
+.flight-whisper.locked {
+  color: rgba(250, 224, 160, 0.82);
+}
+
+/* ==================== BOTTOM-RIGHT INK-STONE MICRO TOKENS ==================== */
+.corner-tokens {
+  position: fixed;
+  bottom: 20px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  transition: opacity 0.45s ease;
+}
+
+.jade-token {
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: rgba(246, 240, 228, 0.82);
+  font-family: 'ZCOOLXiaoWei', serif;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.jade-token-disc {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(28, 36, 44, 0.84), rgba(10, 14, 20, 0.88));
+  border: 1px solid rgba(246, 240, 228, 0.34);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(250, 224, 160, 0.08);
+  transition: all 0.25s ease;
+}
+
+.jade-token-disc svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--xuan-bright);
+  stroke-width: 1.45;
+}
+
+.jade-token-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.96);
+}
+
+.jade-token:hover,
+.jade-token.active {
+  color: var(--gold-luminous);
+  transform: translateY(-2px);
+}
+
+.jade-token:hover .jade-token-disc,
+.jade-token.active .jade-token-disc {
+  border-color: var(--cinnabar-bright);
+  background: radial-gradient(circle at 35% 30%, rgba(145, 36, 24, 0.72), rgba(14, 19, 26, 0.9));
+  box-shadow: 0 0 16px rgba(181, 52, 37, 0.45);
+}
+
+.jade-token:hover .jade-token-disc svg,
+.jade-token.active .jade-token-disc svg {
+  stroke: var(--gold-luminous);
+}
+
+/* ==================== SONG DYNASTY XUAN-PAPER HANDSCROLL MENU (故宫《名画记》×《黑神话》影神图 · ZERO COMPASS!) ==================== */
+.scroll-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  background: radial-gradient(circle at center, rgba(12, 16, 22, 0.72) 0%, rgba(5, 8, 13, 0.88) 100%);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+}
+
+.scroll-menu-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.xuan-scroll-frame {
+  position: relative;
+  width: min(1160px, 93vw);
+  max-height: 89vh;
+  padding: 34px 58px 28px;
+  /* Authentic Aged Song Xuan Rice Paper with faint warm tea-wash & bamboo-mist vignette */
+  background:
+    radial-gradient(ellipse 72% 48% at 14% 12%, rgba(255, 252, 244, 0.65), transparent 55%),
+    radial-gradient(ellipse 56% 52% at 88% 86%, rgba(196, 174, 138, 0.34), transparent 58%),
+    linear-gradient(155deg, var(--xuan-bright) 0%, var(--xuan-paper) 54%, var(--xuan-aged) 100%);
+  color: var(--ink-jiao);
+  /* Song Dynasty Silk Brocade Top/Bottom Mounting Borders (宋代绫边装裱) */
+  border-top: 8px solid #d7c7aa;
+  border-bottom: 8px solid #d7c7aa;
+  box-shadow:
+    0 34px 110px rgba(0, 0, 0, 0.84),
+    inset 0 1px 0 rgba(130, 106, 70, 0.45),
+    inset 0 -1px 0 rgba(130, 106, 70, 0.45),
+    inset 0 0 60px rgba(154, 128, 92, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform: scaleX(0.92);
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+/* Subtle Rice-Paper Fiber Grain Overlay */
+.xuan-scroll-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  filter: url(#xuan-paper-grain);
+  background: #d8ccb8;
+}
+
+.scroll-menu-backdrop.open .xuan-scroll-frame {
+  transform: scaleX(1);
+}
+
+/* Dark Purple-Sandalwood Scroll Rollers with Antique Gilded-Bronze Caps (紫檀卷轴与鎏金轴头) */
+.scroll-roller {
+  position: absolute;
+  top: -18px;
+  bottom: -18px;
+  width: 24px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #1b110b 0%, #4e3120 42%, #2c1a10 75%, #120b07 100%);
+  border: 1px solid rgba(164, 122, 58, 0.72);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
+  z-index: 3;
+}
+
+.scroll-roller::before,
+.scroll-roller::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #866024, #ebd08c 48%, #76521c);
+  border: 1px solid #f7e4b4;
+}
+.scroll-roller::before {
+  top: 0;
+}
+.scroll-roller::after {
+  bottom: 0;
+}
+.scroll-roller.left {
+  left: -14px;
+}
+.scroll-roller.right {
+  right: -14px;
+}
+
+.scroll-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(36, 43, 51, 0.2);
+}
+
+.scroll-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.scroll-brand h2 {
+  font-family: 'MaShanZheng', serif;
+  font-size: 38px;
+  letter-spacing: 0.24em;
+  color: var(--ink-jiao);
+}
+
+.scroll-tabs {
+  display: flex;
+  gap: 24px;
+}
+
+.scroll-tab-btn {
+  position: relative;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 6px 6px 8px;
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--ink-dan);
+  transition: color 0.22s ease;
+}
+
+.scroll-tab-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cinnabar) 25%, var(--cinnabar-deep) 75%, transparent);
+  transform: scaleX(0);
+  transition: transform 0.28s ease;
+}
+
+.scroll-tab-btn:hover {
+  color: var(--ink-jiao);
+}
+
+.scroll-tab-btn.active {
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.scroll-tab-btn.active::after {
+  transform: scaleX(1);
+}
+
+.scroll-close-btn {
+  cursor: pointer;
+  background: rgba(17, 22, 28, 0.06);
+  border: 1px solid rgba(36, 43, 51, 0.28);
+  padding: 6px 16px;
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 13.5px;
+  letter-spacing: 0.2em;
+  color: var(--ink-nong);
+  transition: all 0.22s ease;
+}
+
+.scroll-close-btn:hover {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: var(--xuan-bright);
+}
+
+/* Tab 1: Four Vertical Song-Painting Hanging Scrolls (四条屏) */
+.realm-panels-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 840px) {
+  .realm-panels-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.realm-panel {
+  position: relative;
+  height: 300px;
+  padding: 7px;
+  background: linear-gradient(180deg, #dfd2bc, #cbb99a);
+  border: 1px solid rgba(36, 43, 51, 0.26);
+  box-shadow: 0 8px 22px rgba(56, 44, 28, 0.18);
+  cursor: pointer;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+}
+
+.realm-panel-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10161e;
+}
+
+.realm-panel:hover {
+  transform: translateY(-6px);
+  border-color: var(--ink-jiao);
+  box-shadow: 0 18px 34px rgba(32, 24, 14, 0.28);
+}
+
+.realm-panel.active {
+  border: 1.5px solid var(--cinnabar);
+  box-shadow: 0 0 0 2px rgba(181, 52, 37, 0.22), 0 16px 32px rgba(68, 28, 20, 0.24);
+}
+
+.realm-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88) saturate(1.04);
+  transition: transform 0.55s ease, filter 0.35s ease;
+}
+
+.realm-panel:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.0);
+}
+
+.realm-panel-caption {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.32) 0%, rgba(10, 14, 20, 0.05) 42%, rgba(10, 14, 20, 0.88) 100%);
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.realm-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.realm-current-badge {
+  opacity: 0;
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+  transition: opacity 0.25s ease;
+}
+
+.realm-panel.active .realm-current-badge {
+  opacity: 1;
+}
+
+.realm-panel-tag {
+  writing-mode: vertical-rl;
+  font-family: 'MaShanZheng', serif;
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--xuan-bright);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+}
+
+.realm-panel-name {
+  font-family: 'MaShanZheng', serif;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  color: var(--xuan-bright);
+}
+
+.realm-panel-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  color: rgba(246, 240, 228, 0.82);
+  margin-top: 5px;
+}
+
+/* Tab 2: 《梦蝶诗笺 · 剧情录》 (Black Myth 影神图 Style Anthology on Xuan Paper) */
+.anthology-panel {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.anthology-panel.visible {
+  display: flex;
+}
+
+.anthology-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(36, 43, 51, 0.22);
+}
+
+.anthology-summary-quote {
+  font-family: 'MaShanZheng', serif;
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--ink-nong);
+}
+
+.anthology-progress-badge {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--cinnabar);
+  padding: 4px 12px;
+  border: 1px solid rgba(181, 52, 37, 0.42);
+  background: rgba(181, 52, 37, 0.06);
+}
+
+.anthology-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+@media (max-width: 840px) {
+  .anthology-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.anthology-realm-group {
+  padding: 14px 16px;
+  background: rgba(255, 252, 244, 0.56);
+  border: 1px solid rgba(36, 43, 51, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.anthology-realm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(36, 43, 51, 0.14);
+}
+
+.anthology-realm-name {
+  font-family: 'MaShanZheng', serif;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--ink-jiao);
+}
+
+.anthology-realm-count {
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-dan);
+}
+
+.anthology-verse-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.anthology-verse-row.unlocked {
+  cursor: pointer;
+}
+
+.anthology-verse-row.unlocked:hover {
+  background: rgba(181, 52, 37, 0.07);
+}
+
+.anthology-dot {
+  flex-shrink: 0;
+  margin-top: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cinnabar);
+  background: transparent;
+}
+
+.anthology-verse-row.unlocked .anthology-dot {
+  background: radial-gradient(circle, var(--cinnabar-bright) 38%, transparent 46%);
+  box-shadow: 0 0 6px rgba(181, 52, 37, 0.35);
+}
+
+.anthology-verse-row.locked .anthology-dot {
+  border-color: rgba(111, 119, 127, 0.45);
+}
+
+.anthology-verse-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.anthology-verse-text {
+  font-size: 13.5px;
+  line-height: 1.72;
+  letter-spacing: 0.08em;
+  color: var(--ink-jiao);
+}
+
+.anthology-verse-row.locked .anthology-verse-text {
+  color: var(--ink-qing);
+  font-style: italic;
+}
+
+.anthology-verse-source {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink-dan);
+}
+
+/* Tab 3: Cultural Heritage Codex Grid (【梦蝶志 · 文物典藏】 on Xuan Paper) */
+.codex-grid {
+  position: relative;
+  z-index: 2;
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.codex-grid.visible {
+  display: grid;
+}
+
+.codex-card {
+  padding: 18px 20px;
+  background: rgba(255, 252, 244, 0.62);
+  border: 1px solid rgba(36, 43, 51, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.codex-era {
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  color: var(--jade-celadon);
+}
+
+.codex-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  color: var(--ink-jiao);
+}
+
+.codex-quote {
+  font-size: 13px;
+  line-height: 1.75;
+  letter-spacing: 0.08em;
+  color: var(--ink-nong);
+  border-left: 2.5px solid var(--cinnabar);
+  padding-left: 11px;
+}
+
+.codex-note {
+  font-size: 12.5px;
+  line-height: 1.82;
+  color: var(--ink-zhong);
+}
+
+.codex-pigments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 3px;
+}
+
+.pigment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-nong);
+}
+
+.pigment-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 22, 28, 0.35);
+}
+
+.scroll-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(36, 43, 51, 0.2);
+}
+
+.seals-gallery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seals-gallery-label {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--ink-nong);
+  margin-right: 4px;
+}
+
+.seal-slot {
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+}
+
+.scroll-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.scroll-option {
+  cursor: pointer;
+  padding: 6px 14px;
+  background: rgba(17, 22, 28, 0.05);
+  border: 1px solid rgba(36, 43, 51, 0.26);
+  color: var(--ink-nong);
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  transition: all 0.22s ease;
+}
+
+.scroll-option:hover {
+  background: rgba(17, 22, 28, 0.12);
+  border-color: var(--ink-jiao);
+  color: var(--ink-jiao);
+}
+
+.scroll-option.active {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar-deep);
+  color: var(--xuan-bright);
+}
+
+/* ==================== INK-WASH TRANSITION VEIL & EPILOGUE ==================== */
+.transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(20, 26, 36, 0.78) 0%, rgba(6, 9, 14, 0.94) 76%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.65s ease;
+}
+
+.transition-veil.active {
+  opacity: 1;
+}
+
+.transition-realm-name {
+  font-family: 'MaShanZheng', serif;
+  font-size: clamp(44px, 5.4vw, 72px);
+  letter-spacing: 0.3em;
+  color: var(--xuan-bright);
+  text-shadow: 0 0 34px rgba(250, 224, 160, 0.45);
+}
+
+.transition-realm-poem {
+  font-size: 16px;
+  letter-spacing: 0.34em;
+  color: rgba(246, 240, 228, 0.86);
+}
+
+.epilogue-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 66;
+  background: radial-gradient(circle at center, rgba(16, 20, 32, 0.72) 0%, rgba(5, 7, 12, 0.93) 100%);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.epilogue-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.epilogue-verses {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.epilogue-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.epilogue-overlay .scroll-option {
+  background: rgba(246, 240, 228, 0.08);
+  border-color: rgba(246, 240, 228, 0.38);
+  color: var(--xuan-bright);
+}
+
+.epilogue-overlay .scroll-option:hover {
+  background: rgba(181, 52, 37, 0.82);
+  border-color: var(--cinnabar-bright);
+}
+
+/* ==================== F9 PERF MONITOR ==================== */
+.perf-panel {
+  position: fixed;
+  bottom: 64px;
+  left: 28px;
+  z-index: 80;
+  width: 288px;
+  padding: 12px 14px;
+  background: rgba(8, 12, 18, 0.88);
+  border: 1px solid rgba(217, 167, 74, 0.45);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #d6e4ec;
+  pointer-events: auto;
+  display: none;
+}
+
+.perf-panel.visible {
+  display: block;
+}
+
+.perf-panel-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 6px;
+  background: rgba(217, 167, 74, 0.18);
+  border: 1px solid var(--gold-antique);
+  color: var(--gold-luminous);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+
+/* ==================== SONG-INK MAIN QUEST RIBBON (TOP-LEFT UNDER REALM CREST) ==================== */
+.quest-ribbon {
+  position: fixed;
+  top: 98px;
+  left: 34px;
+  max-width: 348px;
+  padding: 10px 22px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: opacity 0.45s ease;
+  isolation: isolate;
+}
+
+.quest-ribbon::before {
+  content: '';
+  position: absolute;
+  inset: -4px -10px -4px -8px;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 15, 22, 0.72) 0%, rgba(14, 21, 30, 0.44) 72%, transparent 100%);
+  filter: url(#ink-edge-filter);
+}
+
+.quest-ribbon-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.quest-chapter-tag {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--gold-luminous);
+}
+
+.quest-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.quest-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(246, 240, 228, 0.45);
+  transition: all 0.35s ease;
+}
+
+.quest-dot.done {
+  background: var(--cinnabar-bright);
+  border-color: #ff9c8a;
+  box-shadow: 0 0 8px rgba(212, 71, 54, 0.85);
+}
+
+.quest-dot.current {
+  border-color: var(--gold-luminous);
+  box-shadow: 0 0 6px rgba(250, 224, 160, 0.7);
+}
+
+.quest-step-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'MaShanZheng', serif;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--xuan-bright);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+}
+
+.quest-step-title::before {
+  content: '○';
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 13px;
+  color: var(--cinnabar-bright);
+}
+
+.quest-step-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
+  color: rgba(246, 240, 228, 0.82);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.94);
+}
+
+.quest-step-hint {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(132, 224, 212, 0.88);
+}
+
+/* ==================== BLACK-MYTH-STYLE MEDITATION VISTA CINEMA MODE (静思观景运镜) ==================== */
+.meditation-cinema {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.meditation-cinema.visible {
+  opacity: 1;
+}
+
+.cinema-bar-top,
+.cinema-bar-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 76px;
+  pointer-events: none;
+}
+
+.cinema-bar-top {
+  top: 0;
+  background: linear-gradient(180deg, rgba(5, 8, 13, 0.92) 0%, rgba(5, 8, 13, 0.45) 68%, transparent 100%);
+}
+
+.cinema-bar-bottom {
+  bottom: 0;
+  height: 160px;
+  background: linear-gradient(0deg, rgba(5, 8, 13, 0.94) 0%, rgba(5, 8, 13, 0.62) 55%, transparent 100%);
+}
+
+.meditation-caption-box {
+  position: fixed;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.meditation-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 26px;
+  letter-spacing: 0.28em;
+  color: var(--gold-luminous);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+}
+
+.meditation-line {
+  font-size: 16.5px;
+  line-height: 1.8;
+  letter-spacing: 0.2em;
+  color: var(--xuan-bright);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96);
+  min-height: 30px;
+  transition: opacity 0.55s ease;
+}
+
+.meditation-exit-hint {
+  font-size: 11.5px;
+  letter-spacing: 0.26em;
+  color: rgba(246, 240, 228, 0.55);
+}
+
+/* ==================== PHILOSOPHICAL DAO-HEART CHOICE OVERLAY (水墨问道抉择) ==================== */
+.choice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: radial-gradient(circle at center, rgba(10, 14, 22, 0.58) 0%, rgba(4, 7, 12, 0.86) 100%);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.choice-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.choice-xuan-card {
+  position: relative;
+  width: min(680px, 90vw);
+  padding: 34px 44px 32px;
+  background: linear-gradient(155deg, var(--xuan-bright) 0%, var(--xuan-paper) 58%, var(--xuan-aged) 100%);
+  color: var(--ink-jiao);
+  border-top: 6px solid #d5c4a5;
+  border-bottom: 6px solid #d5c4a5;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85), inset 0 0 50px rgba(154, 128, 92, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(36, 43, 51, 0.18);
+  padding-bottom: 12px;
+}
+
+.choice-chapter {
+  font-size: 12.5px;
+  letter-spacing: 0.28em;
+  color: var(--cinnabar);
+}
+
+.choice-speaker {
+  font-family: 'MaShanZheng', serif;
+  font-size: 26px;
+  letter-spacing: 0.18em;
+  color: var(--ink-jiao);
+}
+
+.choice-question {
+  font-size: 17px;
+  line-height: 1.9;
+  letter-spacing: 0.12em;
+  color: var(--ink-nong);
+}
+
+.choice-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-option-btn {
+  cursor: pointer;
+  text-align: left;
+  padding: 15px 20px;
+  background: rgba(255, 252, 244, 0.72);
+  border: 1px solid rgba(36, 43, 51, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.24s ease;
+}
+
+.choice-option-btn:hover {
+  background: rgba(181, 52, 37, 0.08);
+  border-color: var(--cinnabar);
+  transform: translateX(6px);
+}
+
+.choice-option-label {
+  font-family: 'MaShanZheng', serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--ink-jiao);
+}
+
+.choice-option-label::before {
+  content: '○ ';
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 14px;
+  color: var(--cinnabar);
+}
+
+.choice-option-sub {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-dan);
+  padding-left: 18px;
+}
+
+/* ==================== BLACK-MYTH-STYLE CHAPTER FINALE INK-SCROLL INTERLUDE (章末水墨画卷过场) ==================== */
+.chapter-finale-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 67;
+  background: radial-gradient(circle at center, rgba(16, 20, 28, 0.92) 0%, #05070b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+.chapter-finale-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.chapter-finale-scroll {
+  position: relative;
+  width: min(1040px, 92vw);
+  padding: 36px 52px;
+  background: linear-gradient(155deg, var(--xuan-bright) 0%, var(--xuan-paper) 55%, var(--xuan-aged) 100%);
+  color: var(--ink-jiao);
+  border-top: 8px solid #d5c4a5;
+  border-bottom: 8px solid #d5c4a5;
+  box-shadow: 0 38px 120px rgba(0, 0, 0, 0.92);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .chapter-finale-scroll {
+    grid-template-columns: 1fr;
+    padding: 26px 28px;
+  }
+}
+
+.finale-painting-frame {
+  position: relative;
+  height: 350px;
+  padding: 8px;
+  background: #d3c2a4;
+  border: 1px solid rgba(36, 43, 51, 0.28);
+  overflow: hidden;
+}
+
+.finale-painting-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 8s ease-out;
+}
+
+.chapter-finale-overlay.visible .finale-painting-frame img {
+  transform: scale(1.07);
+}
+
+.finale-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.finale-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.finale-kicker {
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  color: var(--cinnabar);
+}
+
+.finale-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 40px;
+  letter-spacing: 0.2em;
+  color: var(--ink-jiao);
+}
+
+.finale-couplet {
+  font-family: 'MaShanZheng', serif;
+  font-size: 22px;
+  line-height: 1.75;
+  letter-spacing: 0.16em;
+  color: var(--ink-nong);
+  border-left: 3px solid var(--cinnabar);
+  padding-left: 14px;
+}
+
+.finale-summary {
+  font-size: 13.5px;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  color: var(--ink-zhong);
+}
+
+.finale-next-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  cursor: pointer;
+  padding: 12px 32px;
+  background: var(--ink-jiao);
+  color: var(--xuan-bright);
+  border: 1.5px solid var(--cinnabar);
+  font-family: 'MaShanZheng', serif;
+  font-size: 22px;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  transition: all 0.25s ease;
+}
+
+.finale-next-btn:hover {
+  background: var(--cinnabar);
+  transform: translateY(-2px);
+}
+
+.epilogue-summary-note {
+  max-width: 640px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: 0.14em;
+  color: rgba(246, 240, 228, 0.84);
+}
+
+.epilogue-stats-bar {
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold-luminous);
+}
+
+/* ==================== TOP-RIGHT COMPACT EXPLORATION & SCHOLAR BADGE ROW ==================== */
+.explore-mini-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(248, 224, 168, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.94);
+}
+
+.explore-rank-chip {
+  padding: 1px 7px;
+  border: 1px solid rgba(212, 71, 54, 0.65);
+  background: rgba(145, 36, 24, 0.36);
+  color: #ffe9cf;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+}
+
+/* ==================== SONG XUAN-PAPER SCENIC POETRY QUIZ OVERLAY (飞花诗碑问答) ==================== */
+.quiz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 66;
+  background: radial-gradient(circle at center, rgba(10, 15, 24, 0.62) 0%, rgba(4, 7, 12, 0.88) 100%);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.38s ease, visibility 0.38s ease;
+}
+
+.quiz-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.quiz-xuan-card {
+  position: relative;
+  width: min(740px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 32px 44px 28px;
+  background:
+    radial-gradient(ellipse 68% 44% at 15% 12%, rgba(255, 252, 244, 0.72), transparent 55%),
+    linear-gradient(155deg, var(--xuan-bright) 0%, var(--xuan-paper) 56%, var(--xuan-aged) 100%);
+  color: var(--ink-jiao);
+  border-top: 7px solid #d5c4a5;
+  border-bottom: 7px solid #d5c4a5;
+  box-shadow: 0 34px 104px rgba(0, 0, 0, 0.88), inset 0 0 54px rgba(154, 128, 92, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quiz-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(36, 43, 51, 0.18);
+}
+
+.quiz-kicker {
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: var(--jade-celadon);
+}
+
+.quiz-shrine-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 30px;
+  letter-spacing: 0.16em;
+  color: var(--ink-jiao);
+  margin-top: 2px;
+}
+
+.quiz-context {
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: var(--ink-zhong);
+  padding: 9px 14px;
+  background: rgba(47, 107, 90, 0.07);
+  border-left: 2.5px solid var(--jade-celadon);
+}
+
+.quiz-question {
+  font-size: 17.5px;
+  line-height: 1.82;
+  letter-spacing: 0.1em;
+  color: var(--ink-jiao);
+  font-weight: 500;
+}
+
+.quiz-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .quiz-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quiz-option-btn {
+  cursor: pointer;
+  text-align: left;
+  padding: 14px 18px;
+  background: rgba(255, 252, 244, 0.78);
+  border: 1px solid rgba(36, 43, 51, 0.24);
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 15.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-jiao);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.22s ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  background: rgba(181, 52, 37, 0.07);
+  border-color: var(--cinnabar);
+  transform: translateY(-2px);
+}
+
+.quiz-option-idx {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 43, 51, 0.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--ink-dan);
+  flex-shrink: 0;
+}
+
+.quiz-option-btn.correct {
+  background: rgba(42, 122, 98, 0.14);
+  border-color: #2a7a62;
+  color: #164436;
+  box-shadow: 0 0 14px rgba(42, 122, 98, 0.22);
+}
+
+.quiz-option-btn.correct .quiz-option-idx {
+  background: #2a7a62;
+  border-color: #2a7a62;
+  color: #fff;
+}
+
+.quiz-option-btn.wrong {
+  background: rgba(181, 52, 37, 0.1);
+  border-color: var(--cinnabar);
+  color: var(--cinnabar-deep);
+}
+
+.quiz-option-btn.wrong .quiz-option-idx {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #fff;
+}
+
+.quiz-feedback-box {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px;
+  background: rgba(255, 252, 244, 0.72);
+  border: 1px solid rgba(36, 43, 51, 0.18);
+}
+
+.quiz-feedback-box.visible {
+  display: flex;
+}
+
+.quiz-feedback-box.is-hint {
+  border-left: 3px solid var(--cinnabar);
+}
+
+.quiz-feedback-box.is-solved {
+  border-left: 3px solid #2a7a62;
+  background: rgba(42, 122, 98, 0.08);
+}
+
+.quiz-feedback-poem {
+  font-family: 'MaShanZheng', serif;
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--ink-jiao);
+}
+
+.quiz-feedback-note {
+  font-size: 13px;
+  line-height: 1.78;
+  letter-spacing: 0.06em;
+  color: var(--ink-nong);
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+/* ==================== TAB 4 IN 《蝶梦画卷》: 飞花雅集 · 风景问答录 ==================== */
+.quiz-log-panel {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quiz-log-panel.visible {
+  display: flex;
+}
+
+.scholar-rank-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  background: rgba(255, 252, 244, 0.64);
+  border: 1px solid rgba(36, 43, 51, 0.18);
+}
+
+.scholar-rank-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.scholar-rank-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  color: var(--ink-jiao);
+}
+
+.scholar-rank-sub {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-dan);
+}
+
+.quiz-log-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+@media (max-width: 820px) {
+  .quiz-log-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quiz-log-card {
+  padding: 13px 16px;
+  background: rgba(255, 252, 244, 0.62);
+  border: 1px solid rgba(36, 43, 51, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.quiz-log-card.solved {
+  cursor: pointer;
+  border-color: rgba(42, 122, 98, 0.42);
+}
+
+.quiz-log-card.solved:hover {
+  background: rgba(42, 122, 98, 0.08);
+}
+
+.quiz-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quiz-log-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--ink-jiao);
+}
+
+.quiz-log-tag {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 2px 8px;
+  border: 1px solid rgba(36, 43, 51, 0.24);
+  color: var(--ink-dan);
+}
+
+.quiz-log-card.solved .quiz-log-tag {
+  border-color: rgba(42, 122, 98, 0.52);
+  color: #1f6852;
+  background: rgba(42, 122, 98, 0.08);
+}
+
+.quiz-log-poem {
+  font-size: 12.5px;
+  line-height: 1.65;
+  letter-spacing: 0.08em;
+  color: var(--ink-nong);
+}
+
+.quiz-log-card:not(.solved) .quiz-log-poem {
+  color: var(--ink-qing);
+  font-style: italic;
+}
+
+/* ==================== BLACK-MYTH REAL-TIME SCENE MOVIE CUTSCENE OVERLAY (场景动画电影剧场) ==================== */
+.scene-movie-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 56;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.scene-movie-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.movie-letterbox-top,
+.movie-letterbox-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.movie-letterbox-top {
+  top: 0;
+  height: 74px;
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0.96) 0%, rgba(4, 6, 10, 0.68) 65%, transparent 100%);
+}
+
+.movie-letterbox-bottom {
+  bottom: 0;
+  height: 184px;
+  background: linear-gradient(0deg, rgba(4, 6, 10, 0.96) 0%, rgba(4, 6, 10, 0.78) 58%, transparent 100%);
+}
+
+/* Upper-right vertical Chinese movie calligraphy title card + crimson seal */
+.movie-title-card {
+  position: fixed;
+  top: 84px;
+  right: 40px;
+  padding: 20px 24px 26px 22px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 14px;
+  isolation: isolate;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scene-movie-overlay.visible .movie-title-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.movie-title-card::before {
+  content: '';
+  position: absolute;
+  inset: -6px -12px;
+  z-index: -1;
+  background: radial-gradient(ellipse 80% 76% at 55% 48%, rgba(8, 12, 18, 0.76) 0%, rgba(12, 18, 26, 0.48) 56%, transparent 96%);
+  filter: url(#ink-edge-filter);
+}
+
+.movie-title-vertical {
+  writing-mode: vertical-rl;
+  font-family: 'MaShanZheng', serif;
+  font-size: 32px;
+  letter-spacing: 0.24em;
+  color: #fff8ea;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.96), 0 0 22px rgba(250, 224, 160, 0.35);
+}
+
+.movie-title-meta {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  letter-spacing: 0.28em;
+  color: rgba(250, 224, 160, 0.9);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+/* Lower-center rich multi-beat story subtitle stage */
+.movie-subtitle-stage {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(860px, 90vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.movie-speaker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  color: var(--gold-luminous);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+}
+
+.movie-speaker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cinnabar-bright);
+  box-shadow: 0 0 10px rgba(212, 71, 54, 0.9);
+}
+
+.movie-main-line {
+  font-size: clamp(16px, 1.65vw, 19.5px);
+  line-height: 1.78;
+  letter-spacing: 0.14em;
+  color: #fcf7ec;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.98), 0 0 20px rgba(0, 0, 0, 0.75);
+  min-height: 34px;
+  transition: opacity 0.4s ease;
+}
+
+.movie-poetic-sub {
+  font-family: 'MaShanZheng', serif;
+  font-size: clamp(19px, 1.9vw, 24px);
+  letter-spacing: 0.22em;
+  color: rgba(250, 224, 160, 0.92);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
+}
+
+.movie-timeline-row {
+  margin-top: 6px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.movie-timeline-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(246, 240, 228, 0.2);
+  overflow: hidden;
+}
+
+.movie-timeline-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--jade-glow), var(--gold-luminous), #fff6dc);
+  box-shadow: 0 0 10px rgba(250, 224, 160, 0.85);
+  transition: width 0.12s linear;
+}
+
+.movie-skip-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(16, 22, 30, 0.62);
+  border: 1px solid rgba(250, 224, 160, 0.36);
+  color: rgba(246, 240, 228, 0.82);
+  padding: 4px 12px;
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  transition: all 0.22s ease;
+}
+
+.movie-skip-btn:hover {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar-bright);
+  color: #fff;
+}
+
+/* ==================== TAB 5 IN 《蝶梦画卷》: 场景剧场 · 实时电影 ==================== */
+.cinema-theater-panel {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cinema-theater-panel.visible {
+  display: flex;
+}
+
+.cinema-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+@media (max-width: 820px) {
+  .cinema-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cinema-card {
+  cursor: pointer;
+  padding: 14px 18px;
+  background: rgba(255, 252, 244, 0.66);
+  border: 1px solid rgba(36, 43, 51, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: all 0.24s ease;
+}
+
+.cinema-card:hover {
+  background: rgba(181, 52, 37, 0.08);
+  border-color: var(--cinnabar);
+  transform: translateY(-2px);
+}
+
+.cinema-card.watched {
+  border-color: rgba(42, 122, 98, 0.48);
+}
+
+.cinema-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cinema-card-title {
+  font-family: 'MaShanZheng', serif;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--ink-jiao);
+}
+
+.cinema-play-pill {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 3px 10px;
+  border: 1px solid var(--cinnabar);
+  color: var(--cinnabar);
+  background: rgba(181, 52, 37, 0.06);
+}
+
+.cinema-card.watched .cinema-play-pill {
+  border-color: #246d57;
+  color: #1f6450;
+  background: rgba(42, 122, 98, 0.09);
+}
+
+.cinema-card-summary {
+  font-size: 12.5px;
+  line-height: 1.68;
+  letter-spacing: 0.06em;
+  color: var(--ink-zhong);
+}
+
+/* ==================== SONG XUAN-PAPER IMMORTAL CHARACTER STORY DIALOGUE MODAL (人物志 · 仙灵对话) ==================== */
+.npc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 66;
+  background: radial-gradient(circle at center, rgba(10, 15, 24, 0.62) 0%, rgba(4, 7, 12, 0.88) 100%);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.38s ease, visibility 0.38s ease;
+}
+
+.npc-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.npc-xuan-card {
+  position: relative;
+  width: min(860px, 93vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 28px 36px;
+  background:
+    radial-gradient(ellipse 68% 44% at 15% 12%, rgba(255, 252, 244, 0.75), transparent 55%),
+    linear-gradient(155deg, var(--xuan-bright) 0%, var(--xuan-paper) 56%, var(--xuan-aged) 100%);
+  color: var(--ink-jiao);
+  border-top: 7px solid #d5c4a5;
+  border-bottom: 7px solid #d5c4a5;
+  box-shadow: 0 34px 104px rgba(0, 0, 0, 0.88), inset 0 0 54px rgba(154, 128, 92, 0.25);
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .npc-xuan-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.npc-portrait-frame {
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #1d2e3d 0%, #0b111a 100%);
+  border: 1.5px solid rgba(164, 122, 58, 0.55);
+  padding: 10px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.npc-portrait-frame img {
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+}
+
+.npc-portrait-caption {
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold-luminous);
+  padding-bottom: 4px;
+}
+
+.npc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.npc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(36, 43, 51, 0.18);
+}
+
+.npc-title-sub {
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: var(--jade-celadon);
+}
+
+.npc-name {
+  font-family: 'MaShanZheng', serif;
+  font-size: 32px;
+  letter-spacing: 0.16em;
+  color: var(--ink-jiao);
+}
+
+.npc-story-text {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  letter-spacing: 0.08em;
+  color: var(--ink-nong);
+}
+
+.npc-fish-lore {
+  padding: 10px 14px;
+  background: rgba(217, 167, 74, 0.13);
+  border-left: 3px solid #c28828;
+  font-size: 13px;
+  line-height: 1.72;
+  letter-spacing: 0.07em;
+  color: var(--ink-jiao);
+}
+
+.npc-reply-box {
+  display: none;
+  padding: 12px 15px;
+  background: rgba(42, 122, 98, 0.1);
+  border-left: 3px solid #246d57;
+  font-size: 13.5px;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  color: #153e32;
+}
+
+.npc-reply-box.visible {
+  display: block;
+}
+
+.npc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.npc-option-btn {
+  cursor: pointer;
+  text-align: left;
+  padding: 11px 16px;
+  background: rgba(255, 252, 244, 0.78);
+  border: 1px solid rgba(36, 43, 51, 0.24);
+  font-family: 'ZCOOLXiaoWei', serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--ink-jiao);
+  transition: all 0.22s ease;
+}
+
+.npc-option-btn:hover {
+  background: rgba(181, 52, 37, 0.08);
+  border-color: var(--cinnabar);
+  transform: translateX(4px);
+}
+
+/* ==================== LEFT-SIDE UNFOLDING STORY CHRONICLE DURING SCENE MOVIES (边播边显剧情札记) ==================== */
+.movie-cut-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 57;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(6, 9, 14, 0.72), rgba(3, 5, 9, 0.96));
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.movie-cut-veil.flash {
+  opacity: 1;
+}
+
+.movie-chronicle-stack {
+  position: fixed;
+  top: 90px;
+  left: 34px;
+  width: min(332px, 34vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  .movie-chronicle-stack {
+    display: none;
+  }
+}
+
+.movie-chronicle-item {
+  position: relative;
+  padding: 10px 16px 11px 14px;
+  isolation: isolate;
+  opacity: 0;
+  transform: translateX(-14px);
+  animation: chronicleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.movie-chronicle-item::before {
+  content: '';
+  position: absolute;
+  inset: -3px -8px;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 13, 20, 0.78) 0%, rgba(12, 19, 28, 0.56) 76%, transparent 100%);
+  filter: url(#ink-edge-filter);
+}
+
+.movie-chronicle-item.past {
+  opacity: 0.54;
+}
+
+.movie-chronicle-item.current::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2.5px;
+  background: linear-gradient(180deg, var(--cinnabar-bright), var(--gold-luminous));
+  box-shadow: 0 0 10px rgba(250, 224, 160, 0.75);
+}
+
+.movie-chronicle-stamp {
+  font-family: 'MaShanZheng', serif;
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--gold-luminous);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.movie-chronicle-note {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  letter-spacing: 0.08em;
+  color: rgba(248, 243, 232, 0.9);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
+}
+
+@keyframes chronicleReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* ==================== CLEAR LIVE DIRECTION & DISTANCE PILL IN STORY GUIDE ==================== */
+.quest-dir-pill {
+  margin-left: auto;
+  padding: 2px 9px;
+  border: 1px solid rgba(250, 224, 160, 0.45);
+  background: rgba(217, 167, 74, 0.16);
+  color: var(--gold-luminous);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+/* Keep top-right HUD serene & zero-clutter (detailed badges live inside 《蝶梦画卷》) */
+.explore-mini-stats {
+  display: none;
+}

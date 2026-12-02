@@ -1,0 +1,1060 @@
+{
+  "generated_at": "2026-12-02 14:25:03",
+  "mode": "AAA_FINAL_QUALITY_FULL_2K_TEXTURES",
+  "blender_version": "5.2.4 LTS",
+  "modeling_credits_used": 0,
+  "asset_count": 29,
+  "totals": {
+    "source_mb": 477.16,
+    "output_mb": 257.85,
+    "source_tris": 5763900,
+    "output_tris": 4889334,
+    "total_elapsed_sec": 79.26
+  },
+  "assets": [
+    {
+      "name": "butterfly_celadon_body",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "hero_butterfly_celadon",
+      "lux_task_id": "8247059/8247877",
+      "source_rel": "ReconstructedButterfly_20261119/Ready/Butterfly_Body.glb",
+      "source_bytes": 10787964,
+      "source_sha256": "68684a62a690a074d746f3052a053e45e6eaf65f8c9579c51f1cb1ae15da0396",
+      "source_tris": 50861,
+      "output_rel": "assets/models/butterfly_celadon_body.glb",
+      "output_bytes": 9324904,
+      "output_sha256": "e9c3565a68d6a4f109eeb302ec06d462357b9f443aed09c1e5d9c1b8db75a00c",
+      "output_tris": 50861,
+      "bbox_yup_min": [
+        -0.0563,
+        -0.0261,
+        -0.148
+      ],
+      "bbox_yup_max": [
+        0.0563,
+        0.0261,
+        0.0723
+      ],
+      "bbox_yup_size": [
+        0.1126,
+        0.0522,
+        0.2203
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.0,
+        -0.0378
+      ],
+      "elapsed_sec": 2.73
+    },
+    {
+      "name": "butterfly_celadon_wing_l",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "hero_butterfly_celadon",
+      "lux_task_id": "8247059/8247877",
+      "source_rel": "ReconstructedButterfly_20261119/Ready/Wing_L.glb",
+      "source_bytes": 16205444,
+      "source_sha256": "825647e4692fb29059e7aad8977ffe7ae6f1e699b5ff9b6ee390b4a65ddbf2a0",
+      "source_tris": 202333,
+      "output_rel": "assets/models/butterfly_celadon_wing_l.glb",
+      "output_bytes": 10187412,
+      "output_sha256": "71d7a030b393474b8b9ab12eac8f3a2e7eb6b25c7b9d07465ee35613056495a2",
+      "output_tris": 202333,
+      "bbox_yup_min": [
+        -0.1751,
+        -0.0054,
+        -0.1714
+      ],
+      "bbox_yup_max": [
+        0.0,
+        0.0053,
+        0.1938
+      ],
+      "bbox_yup_size": [
+        0.1751,
+        0.0107,
+        0.3652
+      ],
+      "bbox_yup_center": [
+        -0.0876,
+        -0.0001,
+        0.0112
+      ],
+      "elapsed_sec": 1.76
+    },
+    {
+      "name": "butterfly_celadon_wing_r",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "hero_butterfly_celadon",
+      "lux_task_id": "8247059/8247877",
+      "source_rel": "ReconstructedButterfly_20261119/Ready/Wing_R.glb",
+      "source_bytes": 16137076,
+      "source_sha256": "badc423e173f0235ade6014a7d7e89db2900f61bad9ca255ad331bda65490ead",
+      "source_tris": 200097,
+      "output_rel": "assets/models/butterfly_celadon_wing_r.glb",
+      "output_bytes": 10181804,
+      "output_sha256": "da3999eb1b106c3d74fc5b4505ae634257e3fc6e97e7b6f96b1e6ea8d9bbc756",
+      "output_tris": 200097,
+      "bbox_yup_min": [
+        0.0,
+        -0.0053,
+        -0.1715
+      ],
+      "bbox_yup_max": [
+        0.1751,
+        0.0054,
+        0.1937
+      ],
+      "bbox_yup_size": [
+        0.1751,
+        0.0107,
+        0.3652
+      ],
+      "bbox_yup_center": [
+        0.0876,
+        0.0001,
+        0.0111
+      ],
+      "elapsed_sec": 1.6
+    },
+    {
+      "name": "butterfly_indigo_body",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "hero_butterfly_indigo",
+      "lux_task_id": "8345356",
+      "source_rel": "V2_Butterfly/Ready/Butterfly_Body.glb",
+      "source_bytes": 2800096,
+      "source_sha256": "575386a87ac88492dc9a72bb79558821a37fe0507c3f43e961e3831222e8aab6",
+      "source_tris": 14848,
+      "output_rel": "assets/models/butterfly_indigo_body.glb",
+      "output_bytes": 2392996,
+      "output_sha256": "3870df4fd175166b0367326e52a5ca300812795c4bb722a502639de038a3ab10",
+      "output_tris": 14848,
+      "bbox_yup_min": [
+        -0.0267,
+        -0.0216,
+        -0.0902
+      ],
+      "bbox_yup_max": [
+        0.0275,
+        0.0212,
+        0.0989
+      ],
+      "bbox_yup_size": [
+        0.0542,
+        0.0428,
+        0.1891
+      ],
+      "bbox_yup_center": [
+        0.0004,
+        -0.0002,
+        0.0043
+      ],
+      "elapsed_sec": 0.23
+    },
+    {
+      "name": "butterfly_indigo_wing_l",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "hero_butterfly_indigo",
+      "lux_task_id": "8345356",
+      "source_rel": "V2_Butterfly/Ready/Wing_L.glb",
+      "source_bytes": 3542304,
+      "source_sha256": "5323eb32581a91708094671b375f0e7b39b89f3773d3de7c602d11c4d5e56ac5",
+      "source_tris": 40312,
+      "output_rel": "assets/models/butterfly_indigo_wing_l.glb",
+      "output_bytes": 2501432,
+      "output_sha256": "a40b69ccf21b7e5a9d1be7df35a33d947c6d91924668ec5b108eae71192e65ca",
+      "output_tris": 40312,
+      "bbox_yup_min": [
+        -0.1673,
+        -0.0211,
+        -0.19
+      ],
+      "bbox_yup_max": [
+        0.0,
+        0.0215,
+        0.19
+      ],
+      "bbox_yup_size": [
+        0.1673,
+        0.0426,
+        0.38
+      ],
+      "bbox_yup_center": [
+        -0.0837,
+        0.0002,
+        0.0
+      ],
+      "elapsed_sec": 0.32
+    },
+    {
+      "name": "butterfly_indigo_wing_r",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "hero_butterfly_indigo",
+      "lux_task_id": "8345356",
+      "source_rel": "V2_Butterfly/Ready/Wing_R.glb",
+      "source_bytes": 3718656,
+      "source_sha256": "993306c3d0b396e743c66ea75488d57e962c04a654d6f2e935b7005d8a44f562",
+      "source_tris": 43152,
+      "output_rel": "assets/models/butterfly_indigo_wing_r.glb",
+      "output_bytes": 2544032,
+      "output_sha256": "d4eb43da6d15b857c5c71d65b19c6277dc4dd9f448c6aeb3b16714d3c814bf71",
+      "output_tris": 43152,
+      "bbox_yup_min": [
+        0.0,
+        -0.0211,
+        -0.19
+      ],
+      "bbox_yup_max": [
+        0.1677,
+        0.0216,
+        0.1899
+      ],
+      "bbox_yup_size": [
+        0.1677,
+        0.0427,
+        0.3799
+      ],
+      "bbox_yup_center": [
+        0.0838,
+        0.0003,
+        -0.0
+      ],
+      "elapsed_sec": 0.35
+    },
+    {
+      "name": "stargate_outer",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "gate_starsea",
+      "lux_task_id": "M8249326/A8251289",
+      "source_rel": "V2_Gates/Ready/StarGate_OuterRing.glb",
+      "source_bytes": 19018020,
+      "source_sha256": "9db5ddd2ed47e8b1e07a98dec222506b6ef627661122b511b7d3300e35a941c9",
+      "source_tris": 281340,
+      "output_rel": "assets/models/stargate_outer.glb",
+      "output_bytes": 10510384,
+      "output_sha256": "5e2660a3280b52a9272597bee7e8477f4ca03f6c73a18287431442cbb03f7f7c",
+      "output_tris": 281340,
+      "bbox_yup_min": [
+        -0.2428,
+        0.0,
+        -0.1087
+      ],
+      "bbox_yup_max": [
+        0.2428,
+        0.5,
+        0.1087
+      ],
+      "bbox_yup_size": [
+        0.4856,
+        0.5,
+        0.2174
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "elapsed_sec": 1.9
+    },
+    {
+      "name": "stargate_inner",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "gate_starsea",
+      "lux_task_id": "M8249326/A8251289",
+      "source_rel": "V2_Gates/Ready/StarGate_InnerRing.glb",
+      "source_bytes": 10490348,
+      "source_sha256": "b718753be4c6b373eb363091704f09f55c4a5cae5d564a8d83bcd9a299b97811",
+      "source_tris": 51744,
+      "output_rel": "assets/models/stargate_inner.glb",
+      "output_bytes": 8999488,
+      "output_sha256": "0cf4a6f8207bb14583c2ad5260c35efa67bfb99df87b452b095b55f9f1952186",
+      "output_tris": 51744,
+      "bbox_yup_min": [
+        -0.1686,
+        -0.1528,
+        -0.0106
+      ],
+      "bbox_yup_max": [
+        0.1555,
+        0.1436,
+        0.0106
+      ],
+      "bbox_yup_size": [
+        0.3241,
+        0.2964,
+        0.0212
+      ],
+      "bbox_yup_center": [
+        -0.0066,
+        -0.0046,
+        0.0
+      ],
+      "elapsed_sec": 0.68
+    },
+    {
+      "name": "arch_gate_frame",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "ceremonial_arch_gate",
+      "lux_task_id": "8024900/8025176",
+      "source_rel": "Ready/Gate_Frame.glb",
+      "source_bytes": 6919128,
+      "source_sha256": "d63a2bb5dd6ec542b79413bac4afb1d48ec53026dfab39072a0cc399e41d8475",
+      "source_tris": 28524,
+      "output_rel": "assets/models/arch_gate_frame.glb",
+      "output_bytes": 6099636,
+      "output_sha256": "729c693e3e5cd1cfa2c97c13b9e73b560de048695a119abcabed289034e53d9b",
+      "output_tris": 28524,
+      "bbox_yup_min": [
+        -1.05,
+        0.0,
+        0.0386
+      ],
+      "bbox_yup_max": [
+        1.05,
+        2.5316,
+        0.2903
+      ],
+      "bbox_yup_size": [
+        2.1,
+        2.5316,
+        0.2517
+      ],
+      "bbox_yup_center": [
+        0.0,
+        1.2658,
+        0.1645
+      ],
+      "elapsed_sec": 0.45
+    },
+    {
+      "name": "arch_gate_leaf_l",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "ceremonial_arch_gate",
+      "lux_task_id": "8024900/8025176",
+      "source_rel": "Ready/Gate_Leaf_L.glb",
+      "source_bytes": 7839532,
+      "source_sha256": "154023d5ab5ee772ea96ba4f823e2f2f5c49e6ad116d938fafe2e80810182732",
+      "source_tris": 51136,
+      "output_rel": "assets/models/arch_gate_leaf_l.glb",
+      "output_bytes": 6265600,
+      "output_sha256": "d3d792789e87968efb08f6dcdd58bf1f7c55dc57488fefe1dae5903e5abd5efd",
+      "output_tris": 51136,
+      "bbox_yup_min": [
+        -0.0528,
+        -1.3658,
+        -0.4141
+      ],
+      "bbox_yup_max": [
+        0.8245,
+        1.0659,
+        0.0719
+      ],
+      "bbox_yup_size": [
+        0.8773,
+        2.4317,
+        0.486
+      ],
+      "bbox_yup_center": [
+        0.3859,
+        -0.1499,
+        -0.1711
+      ],
+      "elapsed_sec": 0.6
+    },
+    {
+      "name": "arch_gate_leaf_r",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "ceremonial_arch_gate",
+      "lux_task_id": "8024900/8025176",
+      "source_rel": "Ready/Gate_Leaf_R.glb",
+      "source_bytes": 7633812,
+      "source_sha256": "75e644d95d4380937a3c8afadab87e2681960f65fdb87912d4989440596537ff",
+      "source_tris": 47612,
+      "output_rel": "assets/models/arch_gate_leaf_r.glb",
+      "output_bytes": 6217796,
+      "output_sha256": "9be1e53e50a06da8576bc2087028de6eacb4ca9893f70ce59d52bbecd2a26c4c",
+      "output_tris": 47612,
+      "bbox_yup_min": [
+        -0.7931,
+        -1.1882,
+        -0.4034
+      ],
+      "bbox_yup_max": [
+        0.047,
+        1.1879,
+        0.0816
+      ],
+      "bbox_yup_size": [
+        0.8401,
+        2.3761,
+        0.485
+      ],
+      "bbox_yup_center": [
+        -0.373,
+        -0.0001,
+        -0.1609
+      ],
+      "elapsed_sec": 0.64
+    },
+    {
+      "name": "floating_pavilion",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm1_starsea",
+      "lux_task_id": "M8249140",
+      "source_rel": "V2_Sanctuary/Ready/Floating_Pavilion.glb",
+      "source_bytes": 22959572,
+      "source_sha256": "08684f8364245658d9361e91e3968960ef6c9cd59f40557736da4e7865e0cfd0",
+      "source_tris": 248622,
+      "output_rel": "assets/models/floating_pavilion.glb",
+      "output_bytes": 11553784,
+      "output_sha256": "214233b790275cdb754d8c986d358828ebcf5269e4dd8b7316ed4dcd22d5f262",
+      "output_tris": 248622,
+      "bbox_yup_min": [
+        -0.2725,
+        0.0,
+        -0.2165
+      ],
+      "bbox_yup_max": [
+        0.2725,
+        0.52,
+        0.2165
+      ],
+      "bbox_yup_size": [
+        0.545,
+        0.52,
+        0.433
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "elapsed_sec": 1.91
+    },
+    {
+      "name": "floating_pavilion_v1",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm1_starsea_secondary",
+      "lux_task_id": "8025164",
+      "source_rel": "Ready/Floating_Pavilion.glb",
+      "source_bytes": 23710652,
+      "source_sha256": "195eac92078b1dc5cd6c35fd50662882a4efdb3e471ac199d268dd3ce3d37923",
+      "source_tris": 227004,
+      "output_rel": "assets/models/floating_pavilion_v1.glb",
+      "output_bytes": 12152016,
+      "output_sha256": "866f2baf6ee4db480a483c40808d4d350f770e95e7f6129317dd3bc5601fb25d",
+      "output_tris": 227004,
+      "bbox_yup_min": [
+        -0.225,
+        -0.2021,
+        -0.2249
+      ],
+      "bbox_yup_max": [
+        0.225,
+        0.2021,
+        0.2249
+      ],
+      "bbox_yup_size": [
+        0.45,
+        0.4042,
+        0.4498
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elapsed_sec": 2.17
+    },
+    {
+      "name": "celestial_bridge",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm1_starsea",
+      "lux_task_id": "M8249142",
+      "source_rel": "V2_Sanctuary/Ready/Celestial_Bridge.glb",
+      "source_bytes": 21077124,
+      "source_sha256": "c92c810d7c58bb8eb4832038f97d108a763893951701cbfc854881533dbbdfeb",
+      "source_tris": 257760,
+      "output_rel": "assets/models/celestial_bridge.glb",
+      "output_bytes": 10374372,
+      "output_sha256": "014fa3c05b4f3031c12902e300036fbc7fc924be5f9a97d7573899283a596f30",
+      "output_tris": 257760,
+      "bbox_yup_min": [
+        -0.14,
+        0.0,
+        -0.14
+      ],
+      "bbox_yup_max": [
+        0.14,
+        0.1494,
+        0.14
+      ],
+      "bbox_yup_size": [
+        0.28,
+        0.1494,
+        0.28
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.0747,
+        0.0
+      ],
+      "elapsed_sec": 2.64
+    },
+    {
+      "name": "celestial_guardian",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "shared_sanctuary",
+      "lux_task_id": "M8249144",
+      "source_rel": "V2_Sanctuary/Ready/Celestial_Guardian.glb",
+      "source_bytes": 26605976,
+      "source_sha256": "0b8e72a6dbf7ac0f597af73837e66afde5fc15114076e7a8e235f4da94bb4ccd",
+      "source_tris": 388030,
+      "output_rel": "assets/models/celestial_guardian.glb",
+      "output_bytes": 11924512,
+      "output_sha256": "7c4b08bdc314462ece7ce97e3d815e84e7152a93d18d51ee80b617d59dc3df49",
+      "output_tris": 388030,
+      "bbox_yup_min": [
+        -0.2111,
+        0.0,
+        -0.1307
+      ],
+      "bbox_yup_max": [
+        0.2111,
+        0.42,
+        0.1307
+      ],
+      "bbox_yup_size": [
+        0.4222,
+        0.42,
+        0.2614
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "elapsed_sec": 3.43
+    },
+    {
+      "name": "ink_mountain_complex",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm2_inkcloud",
+      "lux_task_id": "M8287154",
+      "source_rel": "V2_Extra/Ready/Ink_Cloud_Mountain_Complex.glb",
+      "source_bytes": 28037224,
+      "source_sha256": "4fbd709abefa86121088d43631afda4f5f6c031d44db54be2c6d3246e110f7c9",
+      "source_tris": 327990,
+      "output_rel": "assets/models/ink_mountain_complex.glb",
+      "output_bytes": 13354464,
+      "output_sha256": "769e614a150482bb553bc56ab7bafefc7f79f9dd492061c62423a0b72af5c5b5",
+      "output_tris": 327990,
+      "bbox_yup_min": [
+        -0.2599,
+        0.0,
+        -0.2583
+      ],
+      "bbox_yup_max": [
+        0.2599,
+        0.52,
+        0.2583
+      ],
+      "bbox_yup_size": [
+        0.5198,
+        0.52,
+        0.5166
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "elapsed_sec": 3.5
+    },
+    {
+      "name": "guqin_bridge",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm2_inkcloud",
+      "lux_task_id": "M8287159",
+      "source_rel": "V2_Extra/Ready/Luminous_Guqin_Bridge.glb",
+      "source_bytes": 23305600,
+      "source_sha256": "16480b442789667fe7958740eba345569d45e76f984cc9cf410c90a3a130d7bf",
+      "source_tris": 341774,
+      "output_rel": "assets/models/guqin_bridge.glb",
+      "output_bytes": 10990496,
+      "output_sha256": "57c75f008502fe55520d9023e9699aeecf8d3d7c33f89f867898e91e06dc20bd",
+      "output_tris": 341774,
+      "bbox_yup_min": [
+        -0.4,
+        0.0,
+        -0.3992
+      ],
+      "bbox_yup_max": [
+        0.4,
+        0.2054,
+        0.3992
+      ],
+      "bbox_yup_size": [
+        0.8,
+        0.2054,
+        0.7984
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.1027,
+        0.0
+      ],
+      "elapsed_sec": 2.87
+    },
+    {
+      "name": "ink_ripple_portal",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm2_inkcloud",
+      "lux_task_id": "M8287975",
+      "source_rel": "V2_Extra/Ready/Ink_Ripple_Portal.glb",
+      "source_bytes": 24670776,
+      "source_sha256": "3b0cb30a6260f48c1554bbdbc8f4ee2b1a0d32de4c60538d4855cde91f5ab7c5",
+      "source_tris": 295020,
+      "output_rel": "assets/models/ink_ripple_portal.glb",
+      "output_bytes": 11967648,
+      "output_sha256": "75314dd9854079708b83b54dc98e46879460f0437676f90a2ee8a42931763c36",
+      "output_tris": 295020,
+      "bbox_yup_min": [
+        -0.256,
+        0.0,
+        -0.2223
+      ],
+      "bbox_yup_max": [
+        0.256,
+        0.5,
+        0.2223
+      ],
+      "bbox_yup_size": [
+        0.512,
+        0.5,
+        0.4446
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "elapsed_sec": 3.51
+    },
+    {
+      "name": "crystal_pagoda",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm3_crystal",
+      "lux_task_id": "M8287165",
+      "source_rel": "V2_Extra/Ready/Seven_Tier_Crystal_Pagoda.glb",
+      "source_bytes": 22429540,
+      "source_sha256": "450c6d4f9f322fcab7cf8dd5d437cac550cc5b8557c36f3d23501366254137d9",
+      "source_tris": 322456,
+      "output_rel": "assets/models/crystal_pagoda.glb",
+      "output_bytes": 10776248,
+      "output_sha256": "f1ad4130f6f0c6e3254918d8202fdbbb1a0a4a606ed6436c96344b1e1a6223fb",
+      "output_tris": 322456,
+      "bbox_yup_min": [
+        -0.1129,
+        0.0,
+        -0.1126
+      ],
+      "bbox_yup_max": [
+        0.1129,
+        0.45,
+        0.1126
+      ],
+      "bbox_yup_size": [
+        0.2258,
+        0.45,
+        0.2252
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.225,
+        0.0
+      ],
+      "elapsed_sec": 3.29
+    },
+    {
+      "name": "crystal_garden",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm3_crystal",
+      "lux_task_id": "M8287171",
+      "source_rel": "V2_Extra/Ready/Floating_Crystal_Garden.glb",
+      "source_bytes": 32234672,
+      "source_sha256": "0bdfbbf8164a3fcb5dea5704297c113e3048a248b9d7048420587f13a4e282db",
+      "source_tris": 466462,
+      "output_rel": "assets/models/crystal_garden.glb",
+      "output_bytes": 14120416,
+      "output_sha256": "b3d3cee7fcc8dac46788b4cc80220002599fffe47eb76e56487ee5a561e784de",
+      "output_tris": 466462,
+      "bbox_yup_min": [
+        -0.175,
+        0.0,
+        -0.1729
+      ],
+      "bbox_yup_max": [
+        0.175,
+        0.3504,
+        0.1729
+      ],
+      "bbox_yup_size": [
+        0.35,
+        0.3504,
+        0.3458
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.1752,
+        0.0
+      ],
+      "elapsed_sec": 4.33
+    },
+    {
+      "name": "crystal_prism_portal",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm3_crystal",
+      "lux_task_id": "M8287986",
+      "source_rel": "V2_Extra/Ready/Crystal_Prism_Portal.glb",
+      "source_bytes": 18851960,
+      "source_sha256": "a369733a2817517dcebbef79ce0f78f72a696810219b590e3a761b1d77f71beb",
+      "source_tris": 271746,
+      "output_rel": "assets/models/crystal_prism_portal.glb",
+      "output_bytes": 9242424,
+      "output_sha256": "87e052e022a9c495f5256374620369192bce2e2be2628f3c9e2da6d6463d8684",
+      "output_tris": 271746,
+      "bbox_yup_min": [
+        -0.2751,
+        0.0,
+        -0.094
+      ],
+      "bbox_yup_max": [
+        0.2751,
+        0.55,
+        0.094
+      ],
+      "bbox_yup_size": [
+        0.5502,
+        0.55,
+        0.188
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "elapsed_sec": 2.15
+    },
+    {
+      "name": "taiji_star_sphere",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm4_taiji",
+      "lux_task_id": "M8287176",
+      "source_rel": "V2_Extra/Ready/Taiji_Star_Sphere.glb",
+      "source_bytes": 20157184,
+      "source_sha256": "7c2077efc91f475aad14d4adb859af0f1177c4177ce683f6e064cd71b4e3c7f2",
+      "source_tris": 296720,
+      "output_rel": "assets/models/taiji_star_sphere.glb",
+      "output_bytes": 9391968,
+      "output_sha256": "5b5118e15ab4cf271df1dcaeadfb520c770bc9d49b10d993811c1d6f96cc5518",
+      "output_tris": 296720,
+      "bbox_yup_min": [
+        -0.175,
+        -0.1612,
+        -0.1225
+      ],
+      "bbox_yup_max": [
+        0.175,
+        0.1612,
+        0.1225
+      ],
+      "bbox_yup_size": [
+        0.35,
+        0.3224,
+        0.245
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elapsed_sec": 3.31
+    },
+    {
+      "name": "celestial_scroll_gate",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "realm4_taiji",
+      "lux_task_id": "M8287966",
+      "source_rel": "V2_Extra/Ready/Celestial_Scroll_Gate.glb",
+      "source_bytes": 21270760,
+      "source_sha256": "b57fd575917cb54099ab84df7a2ffe85f86d1421e5df2826c8bcb1ee4a2b32af",
+      "source_tris": 354314,
+      "output_rel": "assets/models/celestial_scroll_gate.glb",
+      "output_bytes": 9676120,
+      "output_sha256": "c2338f81c988db59257c5ba891f39fc038ff4e29a13067b9bb91ec0f0ede5e7e",
+      "output_tris": 354314,
+      "bbox_yup_min": [
+        -0.2569,
+        0.0,
+        -0.1708
+      ],
+      "bbox_yup_max": [
+        0.2569,
+        0.55,
+        0.1708
+      ],
+      "bbox_yup_size": [
+        0.5138,
+        0.55,
+        0.3416
+      ],
+      "bbox_yup_center": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "elapsed_sec": 3.45
+    },
+    {
+      "name": "dragon_pillar",
+      "status": "OK",
+      "fidelity_mode": "HIGH-28K",
+      "group": "shared_instanced",
+      "lux_task_id": "M8249146",
+      "source_rel": "V2_Sanctuary/Ready/Dragon_Pillar.glb",
+      "source_bytes": 19611256,
+      "source_sha256": "19c1752b34581602403faa7b31e071d34f1b17e1f367293f6d366b781a823f3a",
+      "source_tris": 296968,
+      "output_rel": "assets/models/dragon_pillar.glb",
+      "output_bytes": 7819980,
+      "output_sha256": "80912562727d24efcf570320d1a02b5877e1af1347051262f59310f0735aeb95",
+      "output_tris": 27999,
+      "bbox_yup_min": [
+        -0.1237,
+        -0.0007,
+        -0.0638
+      ],
+      "bbox_yup_max": [
+        0.1232,
+        0.5497,
+        0.064
+      ],
+      "bbox_yup_size": [
+        0.2469,
+        0.5504,
+        0.1278
+      ],
+      "bbox_yup_center": [
+        -0.0003,
+        0.2745,
+        0.0001
+      ],
+      "elapsed_sec": 7.08
+    },
+    {
+      "name": "floating_lantern",
+      "status": "OK",
+      "fidelity_mode": "HIGH-12K",
+      "group": "shared_instanced",
+      "lux_task_id": "M8249500",
+      "source_rel": "V2_Sanctuary/Ready/Floating_Lantern.glb",
+      "source_bytes": 25350420,
+      "source_sha256": "737f53aeb95e508198bc9e67b0622b22864f06540ee97edefbb3610706c03a0e",
+      "source_tris": 405166,
+      "output_rel": "assets/models/floating_lantern.glb",
+      "output_bytes": 8702560,
+      "output_sha256": "770e40ed0a4440940601f15de2b914f28fe75736ec956f5af82a885c65b824b7",
+      "output_tris": 11999,
+      "bbox_yup_min": [
+        -0.244,
+        -0.0005,
+        -0.2071
+      ],
+      "bbox_yup_max": [
+        0.243,
+        0.8487,
+        0.2076
+      ],
+      "bbox_yup_size": [
+        0.487,
+        0.8492,
+        0.4147
+      ],
+      "bbox_yup_center": [
+        -0.0005,
+        0.4241,
+        0.0003
+      ],
+      "elapsed_sec": 8.86
+    },
+    {
+      "name": "crystal_lotus",
+      "status": "OK",
+      "fidelity_mode": "HIGH-14K",
+      "group": "shared_instanced",
+      "lux_task_id": "M8249675",
+      "source_rel": "V2_Sanctuary/Ready/Crystal_Lotus.glb",
+      "source_bytes": 18084640,
+      "source_sha256": "532644270403da520fdc2b17cd218b14d9422e12ad08f61ae1dc91ac8341f66a",
+      "source_tris": 226430,
+      "output_rel": "assets/models/crystal_lotus.glb",
+      "output_bytes": 7883992,
+      "output_sha256": "7b9b8086d1f180ca24b76c7a0f8afc2d4556b674b85a7dec00d13e954f45924a",
+      "output_tris": 14000,
+      "bbox_yup_min": [
+        -0.1247,
+        0.0,
+        -0.1253
+      ],
+      "bbox_yup_max": [
+        0.1244,
+        0.162,
+        0.1243
+      ],
+      "bbox_yup_size": [
+        0.2491,
+        0.162,
+        0.2496
+      ],
+      "bbox_yup_center": [
+        -0.0002,
+        0.081,
+        -0.0005
+      ],
+      "elapsed_sec": 5.09
+    },
+    {
+      "name": "tunnel_ring",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "tunnel_shared",
+      "lux_task_id": "M8249438",
+      "source_rel": "Optimized/FX_20261119/Tunnel_Ring_FX.glb",
+      "source_bytes": 8561360,
+      "source_sha256": "09b842681088a62b9607018b8d4ae457ef5972bdc89588a8cdbd5844bd13886a",
+      "source_tris": 16318,
+      "output_rel": "assets/models/tunnel_ring.glb",
+      "output_bytes": 7860920,
+      "output_sha256": "d90f7133076159e1f00bf997a5469b53dda264a018db4fa746f33c9e8c792cc0",
+      "output_tris": 16318,
+      "bbox_yup_min": [
+        -0.0896,
+        -0.0893,
+        -0.054
+      ],
+      "bbox_yup_max": [
+        0.0898,
+        0.0886,
+        0.0541
+      ],
+      "bbox_yup_size": [
+        0.1794,
+        0.1779,
+        0.1081
+      ],
+      "bbox_yup_center": [
+        0.0001,
+        -0.0004,
+        0.0001
+      ],
+      "elapsed_sec": 0.52
+    },
+    {
+      "name": "spirit_koi",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "shared_instanced_koi",
+      "lux_task_id": "M8288346",
+      "source_rel": "Optimized/FX_20261119/Celestial_Spirit_Koi_FX.glb",
+      "source_bytes": 8346552,
+      "source_sha256": "bc1c086a79badc63ef09669d38c4c8bb6dd6ed52b726d8b7907eb8b3b9f62f3b",
+      "source_tris": 6875,
+      "output_rel": "assets/models/spirit_koi.glb",
+      "output_bytes": 8103440,
+      "output_sha256": "34e6aa1c2f3d7f9f9d19650f3852e048321b3c1215c7eee4f12159100fbbe5a9",
+      "output_tris": 6875,
+      "bbox_yup_min": [
+        -0.1746,
+        -0.1486,
+        -0.1558
+      ],
+      "bbox_yup_max": [
+        0.1728,
+        0.1445,
+        0.1574
+      ],
+      "bbox_yup_size": [
+        0.3474,
+        0.2931,
+        0.3132
+      ],
+      "bbox_yup_center": [
+        -0.0009,
+        -0.0021,
+        0.0008
+      ],
+      "elapsed_sec": 0.5
+    },
+    {
+      "name": "dream_scale_blade",
+      "status": "OK",
+      "fidelity_mode": "FULL-ORIG",
+      "group": "crystal_shards_instanced",
+      "lux_task_id": "8025511",
+      "source_rel": "Optimized/FX_20261119/Dream_Scale_Blade_FX.glb",
+      "source_bytes": 6798612,
+      "source_sha256": "c83c58d6a18ba7453b81295b3de19a0754eb4804642985eefe67eb9db5070c51",
+      "source_tris": 2286,
+      "output_rel": "assets/models/dream_scale_blade.glb",
+      "output_bytes": 6733008,
+      "output_sha256": "37cf02965bb538349eb6d9bc90090642ee8c71364ff6e840f2aea01b49a36c43",
+      "output_tris": 2286,
+      "bbox_yup_min": [
+        -0.0906,
+        -0.0527,
+        -0.0898
+      ],
+      "bbox_yup_max": [
+        0.0905,
+        0.052,
+        0.0901
+      ],
+      "bbox_yup_size": [
+        0.1811,
+        0.1047,
+        0.1799
+      ],
+      "bbox_yup_center": [
+        -0.0001,
+        -0.0003,
+        0.0001
+      ],
+      "elapsed_sec": 0.54
+    }
+  ]
+}
